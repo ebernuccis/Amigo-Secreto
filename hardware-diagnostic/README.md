@@ -106,6 +106,76 @@ Ver [docs/algorithms.md](docs/algorithms.md) para los pseudocódigos detallados 
 - [Esquema de base de datos](docs/database_schema.md)
 - [Plan de desarrollo en fases](docs/development_phases.md)
 
+## Empaquetar como ejecutable Windows (.exe)
+
+### Opción A — Build rápido (recomendado)
+
+```bat
+REM 1. Instala Python 3.11+ desde python.org (marcar "Add to PATH")
+REM 2. Abre CMD o PowerShell en la carpeta hardware-diagnostic\
+REM 3. Ejecuta:
+build\build.bat
+```
+
+Genera:
+- `dist\HardwareDiagnostic\HardwareDiagnostic.exe`  ← ejecutable
+- `dist\HardwareDiagnostic_v1.0.0_Windows_x64.zip`  ← ZIP portable
+
+### Opción B — Script Python (más control)
+
+```bash
+pip install pyinstaller pyinstaller-hooks-contrib
+pip install -r requirements.txt
+
+python build/build.py           # carpeta dist\HardwareDiagnostic\
+python build/build.py --onefile # un solo .exe (más lento al arrancar)
+python build/build.py --clean   # limpia antes de compilar
+```
+
+### Opción C — Installer profesional (.exe con asistente)
+
+```bat
+REM 1. Descarga Inno Setup 6 de https://jrsoftware.org/isinfo.php
+REM 2. Haz el build base primero:
+build\build.bat
+REM 3. Compila el installer:
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" build\installer.iss
+REM Resultado: dist\HardwareDiagnostic_v1.0.0_Setup.exe
+```
+
+### Estructura de build/
+
+```
+build/
+├── build.bat              ← Script de build para Windows
+├── build.py               ← Script cross-platform (Python)
+├── hardware_diagnostic.spec ← Configuración PyInstaller
+├── installer.iss          ← Script Inno Setup (installer profesional)
+├── runtime_hook.py        ← Fix asyncio + multiprocessing para .exe
+├── version_info.txt       ← Metadatos del .exe (versión, copyright)
+├── hooks/
+│   ├── hook-fastapi.py    ← Asegura que FastAPI se incluya completo
+│   ├── hook-uvicorn.py    ← Asegura que Uvicorn se incluya completo
+│   └── hook-psutil.py     ← Incluye DLLs de psutil en Windows
+└── assets/
+    └── icon.ico           ← Ícono del .exe (reemplaza con el tuyo)
+```
+
+### Qué contiene el .exe
+
+El ejecutable generado incluye:
+- Python 3.11 embebido (no requiere instalación)
+- FastAPI + Uvicorn (servidor web interno)
+- Todos los detectores de hardware
+- Dashboard HTML/CSS/JS (frontend embebido)
+- Base de datos SQLite (se crea en `data/` junto al .exe)
+- Reportlab para exportar PDF
+
+Al ejecutar `HardwareDiagnostic.exe`:
+1. Inicia el servidor en `localhost:8000` (puerto libre automático)
+2. Abre el navegador predeterminado con el dashboard
+3. Todo corre localmente — sin internet requerido
+
 ## Licencia
 
 MIT

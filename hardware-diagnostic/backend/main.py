@@ -27,14 +27,28 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "backend"))
+# When frozen by PyInstaller, __file__ is inside sys._MEIPASS bundle.
+# We need to locate the real resource root (frontend, database) at runtime.
+if getattr(sys, "frozen", False):
+    # Running as a PyInstaller bundle
+    _BUNDLE = Path(sys._MEIPASS)          # type: ignore[attr-defined]
+    ROOT = _BUNDLE
+    sys.path.insert(0, str(_BUNDLE / "backend"))
+    # User-writable data dir lives next to the .exe
+    _EXE_DIR = Path(sys.executable).parent
+    _DATA_DIR = _EXE_DIR / "data"
+else:
+    ROOT = Path(__file__).parent.parent
+    _DATA_DIR = ROOT / "hardware-diagnostic" / "backend" / "database"
+    sys.path.insert(0, str(ROOT / "backend"))
+
+_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 from detectors import cpu_detector, gpu_detector, ram_detector, storage_detector
 from detectors import thermal_detector, motherboard_detector
 from analyzers.bottleneck_analyzer import BottleneckAnalyzer
 from analyzers.recommendation_engine import RecommendationEngine
-from database.db_manager import DBManager
+from database.db_manager import DBManager, COMPONENTS_DB, PRICES_DB
 from exporters.pdf_exporter import export_pdf
 
 # ── App setup ─────────────────────────────────────────────────────────────
@@ -59,7 +73,11 @@ if FRONTEND.exists():
 
 # ── Shared instances ───────────────────────────────────────────────────────
 
-db = DBManager()
+# When frozen, store DBs in the user-writable data dir next to the .exe
+db = DBManager(
+    components_path=_DATA_DIR / "components.db",
+    prices_path=_DATA_DIR / "prices.db",
+)
 bottleneck_analyzer = BottleneckAnalyzer(db_manager=db)
 rec_engine = RecommendationEngine(db_manager=db)
 
@@ -249,20 +267,60 @@ def _dict_to_namespace(d: dict):
 
 # ── Entrypoint ────────────────────────────────────────────────────────────
 
+def _free_port(preferred: int = 8000) -> int:
+    """Return preferred port if free, otherwise find a random free one."""
+    import socket
+    for p in [preferred] + list(range(8001, 8020)):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            try:
+                s.bind(("127.0.0.1", p))
+                return p
+            except OSError:
+                continue
+    raise RuntimeError("No free port found in 8000-8020")
+
+
+def _seed_on_first_run() -> None:
+    """Auto-seed the DB when running for the first time (no CPU records yet)."""
+    try:
+        seed_candidates = [
+            ROOT / "backend" / "database" / "seed_data.json",   # dev mode
+            ROOT / "database" / "seed_data.json",                # frozen bundle
+        ]
+        for seed in seed_candidates:
+            if seed.exists():
+                db.seed_from_json(seed)
+                return
+    except Exception:
+        pass
+
+
 def run() -> None:
     import uvicorn
 
-    port = int(os.environ.get("HW_DIAG_PORT", 8000))
+    _seed_on_first_run()
+
+    port = _free_port(int(os.environ.get("HW_DIAG_PORT", 8000)))
     url = f"http://localhost:{port}"
 
     def _open_browser():
         webbrowser.open(url)
 
     Timer(1.5, _open_browser).start()
-    print(f"\n  Hardware Diagnostic System")
-    print(f"  Dashboard: {url}")
-    print(f"  API docs:  {url}/docs\n")
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+
+    if not getattr(sys, "frozen", False):
+        print(f"\n  Hardware Diagnostic System")
+        print(f"  Dashboard: {url}")
+        print(f"  API docs:  {url}/docs\n")
+
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=port,
+        log_level="warning",
+        # uvicorn needs this when frozen to avoid multiprocessing issues on Windows
+        workers=1,
+    )
 
 
 if __name__ == "__main__":
