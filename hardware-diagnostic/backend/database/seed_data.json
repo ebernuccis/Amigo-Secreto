@@ -1,0 +1,139 @@
+{
+  "cpus": [
+    {
+      "brand": "Intel", "family": "Core i9", "model": "Core i9-13900K",
+      "generation": "Raptor Lake", "socket": "LGA1700",
+      "cores": 24, "threads": 32, "base_clock_ghz": 3.0, "boost_clock_ghz": 5.8,
+      "tdp_watts": 125, "multi_score": 65000, "single_score": 2300,
+      "release_year": 2022, "tier": "flagship"
+    },
+    {
+      "brand": "Intel", "family": "Core i7", "model": "Core i7-13700K",
+      "generation": "Raptor Lake", "socket": "LGA1700",
+      "cores": 16, "threads": 24, "base_clock_ghz": 3.4, "boost_clock_ghz": 5.4,
+      "tdp_watts": 125, "multi_score": 48000, "single_score": 2150,
+      "release_year": 2022, "tier": "high"
+    },
+    {
+      "brand": "Intel", "family": "Core i5", "model": "Core i5-13600K",
+      "generation": "Raptor Lake", "socket": "LGA1700",
+      "cores": 14, "threads": 20, "base_clock_ghz": 3.5, "boost_clock_ghz": 5.1,
+      "tdp_watts": 125, "multi_score": 32000, "single_score": 2000,
+      "release_year": 2022, "tier": "mid"
+    },
+    {
+      "brand": "AMD", "family": "Ryzen 9", "model": "Ryzen 9 7950X",
+      "generation": "Zen 4", "socket": "AM5",
+      "cores": 16, "threads": 32, "base_clock_ghz": 4.5, "boost_clock_ghz": 5.7,
+      "tdp_watts": 170, "multi_score": 72000, "single_score": 2100,
+      "release_year": 2022, "tier": "flagship"
+    },
+    {
+      "brand": "AMD", "family": "Ryzen 9", "model": "Ryzen 9 7900X",
+      "generation": "Zen 4", "socket": "AM5",
+      "cores": 12, "threads": 24, "base_clock_ghz": 4.7, "boost_clock_ghz": 5.6,
+      "tdp_watts": 170, "multi_score": 58000, "single_score": 2050,
+      "release_year": 2022, "tier": "flagship"
+    },
+    {
+      "brand": "AMD", "family": "Ryzen 7", "model": "Ryzen 7 7700X",
+      "generation": "Zen 4", "socket": "AM5",
+      "cores": 8, "threads": 16, "base_clock_ghz": 4.5, "boost_clock_ghz": 5.4,
+      "tdp_watts": 105, "multi_score": 42000, "single_score": 2000,
+      "release_year": 2022, "tier": "high"
+    },
+    {
+      "brand": "AMD", "family": "Ryzen 5", "model": "Ryzen 5 7600X",
+      "generation": "Zen 4", "socket": "AM5",
+      "cores": 6, "threads": 12, "base_clock_ghz": 4.7, "boost_clock_ghz": 5.3,
+      "tdp_watts": 105, "multi_score": 28000, "single_score": 1950,
+      "release_year": 2022, "tier": "mid"
+    },
+    {
+      "brand": "Intel", "family": "Core i7", "model": "Core i7-10700K",
+      "generation": "Comet Lake", "socket": "LGA1200",
+      "cores": 8, "threads": 16, "base_clock_ghz": 3.8, "boost_clock_ghz": 5.1,
+      "tdp_watts": 125, "multi_score": 18000, "single_score": 1450,
+      "release_year": 2020, "tier": "mid"
+    },
+    {
+      "brand": "AMD", "family": "Ryzen 5", "model": "Ryzen 5 3600",
+      "generation": "Zen 2", "socket": "AM4",
+      "cores": 6, "threads": 12, "base_clock_ghz": 3.6, "boost_clock_ghz": 4.2,
+      "tdp_watts": 65, "multi_score": 12000, "single_score": 1250,
+      "release_year": 2019, "tier": "budget"
+    }
+  ],
+  "gpus": [
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4090",
+      "vram_gb": 24, "vram_type": "GDDR6X",
+      "tdp_watts": 450, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 24000, "fp32_tflops": 82.6,
+      "release_year": 2022, "tier": "flagship"
+    },
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4080 SUPER",
+      "vram_gb": 16, "vram_type": "GDDR6X",
+      "tdp_watts": 320, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 20000, "fp32_tflops": 52.2,
+      "release_year": 2024, "tier": "flagship"
+    },
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4070 Ti SUPER",
+      "vram_gb": 16, "vram_type": "GDDR6X",
+      "tdp_watts": 285, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 17500, "fp32_tflops": 40.0,
+      "release_year": 2024, "tier": "high"
+    },
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4070",
+      "vram_gb": 12, "vram_type": "GDDR6X",
+      "tdp_watts": 200, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 13500, "fp32_tflops": 29.1,
+      "release_year": 2023, "tier": "high"
+    },
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4060 Ti",
+      "vram_gb": 8, "vram_type": "GDDR6",
+      "tdp_watts": 165, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 11000, "fp32_tflops": 22.1,
+      "release_year": 2023, "tier": "mid"
+    },
+    {
+      "brand": "NVIDIA", "chipset": "RTX 4060",
+      "vram_gb": 8, "vram_type": "GDDR6",
+      "tdp_watts": 115, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 9500, "fp32_tflops": 15.1,
+      "release_year": 2023, "tier": "mid"
+    },
+    {
+      "brand": "AMD", "chipset": "RX 7900 XTX",
+      "vram_gb": 24, "vram_type": "GDDR6",
+      "tdp_watts": 355, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 21000, "fp32_tflops": 61.4,
+      "release_year": 2022, "tier": "flagship"
+    },
+    {
+      "brand": "AMD", "chipset": "RX 7800 XT",
+      "vram_gb": 16, "vram_type": "GDDR6",
+      "tdp_watts": 263, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 12800, "fp32_tflops": 37.3,
+      "release_year": 2023, "tier": "high"
+    },
+    {
+      "brand": "AMD", "chipset": "RX 7600",
+      "vram_gb": 8, "vram_type": "GDDR6",
+      "tdp_watts": 165, "pcie_slot": "PCIe 4.0 x8",
+      "gpu_score": 8200, "fp32_tflops": 21.5,
+      "release_year": 2023, "tier": "mid"
+    },
+    {
+      "brand": "Intel", "chipset": "Arc A770",
+      "vram_gb": 16, "vram_type": "GDDR6",
+      "tdp_watts": 225, "pcie_slot": "PCIe 4.0 x16",
+      "gpu_score": 9000, "fp32_tflops": 19.7,
+      "release_year": 2022, "tier": "mid"
+    }
+  ]
+}

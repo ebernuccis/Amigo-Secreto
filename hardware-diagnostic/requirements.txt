@@ -1,0 +1,37 @@
+# ════════════════════════════════════════════════════════
+#  Hardware Diagnostic System — Python dependencies
+# ════════════════════════════════════════════════════════
+
+# ── Web server & API ────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+
+# ── Hardware detection (cross-platform) ─────────────────
+psutil>=5.9.8
+py-cpuinfo>=9.0.0          # Detailed CPU info
+GPUtil>=1.4.0              # NVIDIA GPU (via nvidia-smi)
+
+# ── NVIDIA GPU (optional, preferred over GPUtil) ─────────
+# pynvml>=11.5.0           # Install if NVIDIA GPU present
+
+# ── Windows only (install only on Windows) ──────────────
+# pywin32>=306             # WMI access on Windows
+# wmi>=1.5.1               # WMI Python wrapper
+
+# ── Thermal / sensor reading ─────────────────────────────
+# Open-source alternative to OHM on Windows — install manually:
+#   LibreHardwareMonitor + its WMI bridge
+
+# ── Database ─────────────────────────────────────────────
+# sqlite3 is in Python stdlib — no extra dep needed
+
+# ── PDF export ───────────────────────────────────────────
+reportlab>=4.2.0           # PDF generation (optional — falls back to HTML)
+
+# ── Utilities ────────────────────────────────────────────
+requests>=2.31.0           # HTTP for optional price sync
+python-dateutil>=2.9.0
+
+# ── Packaging (portable exe) ─────────────────────────────
+# pyinstaller>=6.6.0       # To build standalone executable

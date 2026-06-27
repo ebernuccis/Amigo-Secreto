@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Diagnostic System</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════  HEADER  ══════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🖥️</span>
+      <span class="logo-text">Hardware<strong>Dx</strong></span>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="components">Componentes</button>
+      <button class="tab-btn" data-tab="analysis">Análisis</button>
+      <button class="tab-btn" data-tab="recommendations">Mejoras</button>
+    </nav>
+    <div class="header-actions">
+      <button id="btn-scan" class="btn-primary">
+        <span class="spin hidden" id="scan-spinner">⟳</span> Escanear
+      </button>
+      <button id="btn-export" class="btn-secondary">📄 Exportar PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════  ALERT BANNER  ══════════════════════════════════ -->
+<div id="alert-banner" class="alert-banner hidden"></div>
+
+<!-- ════════════════════════  MAIN CONTENT  ══════════════════════════════ -->
+<main>
+
+  <!-- ── TAB: DASHBOARD ───────────────────────────────────────────────── -->
+  <section id="tab-dashboard" class="tab-content active">
+
+    <!-- Status cards row -->
+    <div class="cards-row" id="status-cards">
+      <div class="status-card" id="card-cpu">
+        <div class="card-icon">🧠</div>
+        <div class="card-body">
+          <div class="card-label">CPU</div>
+          <div class="card-value" id="cpu-model">—</div>
+          <div class="card-sub">
+            <span id="cpu-usage">—</span> uso &nbsp;|&nbsp;
+            <span id="cpu-temp" class="temp-val">—</span>
+          </div>
+        </div>
+        <div class="card-pi">
+          <span class="pi-label">PI</span>
+          <span class="pi-value" id="pi-cpu">—</span>
+        </div>
+      </div>
+
+      <div class="status-card" id="card-gpu">
+        <div class="card-icon">🎮</div>
+        <div class="card-body">
+          <div class="card-label">GPU</div>
+          <div class="card-value" id="gpu-model">—</div>
+          <div class="card-sub">
+            <span id="gpu-usage">—</span> uso &nbsp;|&nbsp;
+            <span id="gpu-temp" class="temp-val">—</span>
+          </div>
+        </div>
+        <div class="card-pi">
+          <span class="pi-label">PI</span>
+          <span class="pi-value" id="pi-gpu">—</span>
+        </div>
+      </div>
+
+      <div class="status-card" id="card-ram">
+        <div class="card-icon">💾</div>
+        <div class="card-body">
+          <div class="card-label">RAM</div>
+          <div class="card-value" id="ram-info">—</div>
+          <div class="card-sub"><span id="ram-usage">—</span> en uso</div>
+        </div>
+        <div class="card-pi">
+          <span class="pi-label">PI</span>
+          <span class="pi-value" id="pi-ram">—</span>
+        </div>
+      </div>
+
+      <div class="status-card" id="card-storage">
+        <div class="card-icon">💿</div>
+        <div class="card-body">
+          <div class="card-label">Almacenamiento</div>
+          <div class="card-value" id="storage-type">—</div>
+          <div class="card-sub"><span id="storage-health">—</span></div>
+        </div>
+        <div class="card-pi">
+          <span class="pi-label">PI</span>
+          <span class="pi-value" id="pi-storage">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>Performance Index por Componente</h3>
+        <canvas id="chart-pi" height="260"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Uso de Recursos en Tiempo Real</h3>
+        <canvas id="chart-usage" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- Bottleneck summary -->
+    <div class="bottleneck-banner" id="bottleneck-banner">
+      <span class="bn-icon">⚠️</span>
+      <span id="bn-summary">Ejecuta el escaneo para identificar cuellos de botella.</span>
+    </div>
+
+  </section>
+
+  <!-- ── TAB: COMPONENTS ──────────────────────────────────────────────── -->
+  <section id="tab-components" class="tab-content">
+    <h2>Detalle de Componentes</h2>
+    <div class="component-grid" id="component-detail-grid">
+      <div class="comp-placeholder">Ejecuta el escaneo primero (botón "Escanear").</div>
+    </div>
+  </section>
+
+  <!-- ── TAB: ANALYSIS ────────────────────────────────────────────────── -->
+  <section id="tab-analysis" class="tab-content">
+    <h2>Análisis de Cuellos de Botella</h2>
+
+    <div class="analysis-controls">
+      <label>Tipo de uso:
+        <select id="sel-usecase">
+          <option value="general">General</option>
+          <option value="gaming">Gaming</option>
+          <option value="video_editing">Edición de Video</option>
+          <option value="data_science">Data Science / ML</option>
+          <option value="office">Oficina</option>
+        </select>
+      </label>
+      <label>Presupuesto USD:
+        <input type="number" id="inp-budget" value="500" min="50" max="5000" step="50">
+      </label>
+      <button id="btn-analyze" class="btn-primary">Analizar</button>
+    </div>
+
+    <div class="pair-analysis" id="pair-analysis">
+      <div class="comp-placeholder">Ejecuta el análisis para ver los resultados.</div>
+    </div>
+
+    <div class="chart-card" id="bn-chart-container" style="display:none">
+      <h3>Bottleneck Score por Componente</h3>
+      <canvas id="chart-bottleneck" height="200"></canvas>
+    </div>
+  </section>
+
+  <!-- ── TAB: RECOMMENDATIONS ─────────────────────────────────────────── -->
+  <section id="tab-recommendations" class="tab-content">
+    <h2>Mejoras Recomendadas</h2>
+    <div id="rec-list">
+      <div class="comp-placeholder">Ejecuta el análisis para ver las recomendaciones.</div>
+    </div>
+
+    <!-- Before / After comparison chart -->
+    <div class="chart-card" id="compare-chart-container" style="display:none">
+      <h3>Comparativa: Rendimiento Actual vs. Post-Mejora</h3>
+      <canvas id="chart-compare" height="220"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════  FOOTER  ══════════════════════════════════ -->
+<footer>
+  <span id="footer-status">Listo — haz clic en "Escanear" para comenzar.</span>
+  <span id="footer-sync"></span>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
